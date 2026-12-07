@@ -1,26 +1,32 @@
 plugins {
 	`multiloader-loader`
-	id("net.neoforged.gradle.userdev") version "7.1.39"
+	`neoforge-mutex`
+	id("net.neoforged.moddev") version "2.0.149"
 }
 
-dependencies {
-	implementation("net.neoforged:neoforge:${versionedProp("neoforge")}")
-}
+neoForge {
+	version = versionedProp("neoforge")
 
-runs {
-	named("client") {
-		ideRunName = "NeoForge Client (${path})"
-	}
-	named("server") {
-		ideRunName = "NeoForge Server (${path})"
+	runs {
+		register("client") {
+			client()
+			ideName = "NeoForge Client (${project.path})"
+			gameDirectory = project.file("run")
+		}
+		register("server") {
+			server()
+			ideName = "NeoForge Server (${project.path})"
+			gameDirectory = project.file("run")
+		}
 	}
 
-	configureEach {
-		modSource(project.sourceSets.main.get())
-		workingDirectory("run")
+	mods {
+		register("quick_pack") {
+			sourceSet(sourceSets.main.get())
+		}
 	}
 }
 
 publishMods {
-    file.set(tasks.jar.get().archiveFile)
+	file.set(tasks.jar.get().archiveFile)
 }
