@@ -1,11 +1,11 @@
 plugins {
     id("dev.kikugie.stonecutter")
     id("org.jetbrains.changelog")
-    id("net.fabricmc.fabric-loom") version "1.18-SNAPSHOT" apply false
-    id("net.fabricmc.fabric-loom-remap") version "1.18-SNAPSHOT" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.19.7" apply false
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 changelog {
     path = rootProject.file("CHANGELOG.md").path
